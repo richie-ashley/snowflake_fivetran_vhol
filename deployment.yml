@@ -7,7 +7,13 @@ jobs:
        command: dbt run # Enter the dbt command that should run in this step. This example will run all your models. For a list of available commands visit https://docs.getdbt.com/reference/model-selection-syntax/.
      - name: test models
        command: dbt test # This example will run all your tests.
-
+ 
+ - name: debug_deps
+   schedule: 0 0 1 1 * # Define when this job should run, using cron format. This example will run every day at 12:00pm (according to your warehouse timezone). For help with cron formatting, visit https://crontab.guru/.
+   steps:
+     - name: debug dependencies 
+       command: dbt --debug deps 
+       
 #  - name: nightly
 #    schedule: 0 0 * * * # This example will run every day at midnight.
 #    steps:
